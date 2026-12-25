@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Converter</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+    textarea, pre { width: 100%; box-sizing: border-box; min-height: 160px; border: 1px solid #999; padding: 8px; }
+    pre { overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>XML / JSON / YAML Converter</h1>
+  <form id="form">
+    <p>From <select name="from"><option>json</option><option>xml</option><option>yaml</option></select>
+       To <select name="to"><option>xml</option><option>json</option><option>yaml</option></select></p>
+    <p>File: <input type="file" name="file"></p>
+    <p>Or paste text:</p>
+    <textarea name="text"></textarea>
+    <p><button>Convert</button></p>
+  </form>
+  <pre id="result"></pre>
+  <script>
+    document.getElementById('form').onsubmit = async (event) => {
+      event.preventDefault();
+      const result = document.getElementById('result');
+      try {
+        const response = await fetch('/api/convert', { method: 'POST', body: new FormData(event.target) });
+        result.textContent = await response.text();
+      } catch (error) {
+        result.textContent = 'Could not reach the server';
+      }
+    };
+  </script>
+</body>
+</html>
