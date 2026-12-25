@@ -2,7 +2,7 @@
 
 Project made for the module **Data Exchange and Interoperability**, taught by **Mr. El Habib Nfaoui**.
 
-Made by: **[Your Name]**
+Made by: **Wirzgane Driss**
 
 ## Description
 A Spring Boot application that converts data between XML, JSON and YAML, with a REST API and a web client.
